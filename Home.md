@@ -19,7 +19,8 @@ composer require xiaoler/blade
 $path = ['/view_path'];         // 视图文件目录，这是数组，可以有多个目录
 $cachePath = '/cache_path';     // 编译文件缓存目录
 
-$engine = new \Xiaoler\Blade\Engines\CompilerEngine($cachePath);
+$compiler = new new \Xiaoler\Blade\Compilers\BladeCompiler($cachePath);
+$engine = new \Xiaoler\Blade\Engines\CompilerEngine($compiler);
 $finder = new \Xiaoler\Blade\FileViewFinder($path);
 
 // 如果需要添加自定义的文件扩展，使用以下方法
