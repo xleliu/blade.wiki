@@ -19,7 +19,7 @@ composer require xiaoler/blade
 $path = ['/view_path'];         // 视图文件目录，这是数组，可以有多个目录
 $cachePath = '/cache_path';     // 编译文件缓存目录
 
-$compiler = new new \Xiaoler\Blade\Compilers\BladeCompiler($cachePath);
+$compiler = new \Xiaoler\Blade\Compilers\BladeCompiler($cachePath);
 $engine = new \Xiaoler\Blade\Engines\CompilerEngine($compiler);
 $finder = new \Xiaoler\Blade\FileViewFinder($path);
 
