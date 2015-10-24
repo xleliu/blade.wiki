@@ -20,6 +20,12 @@ $path = ['/view_path'];         // 视图文件目录，这是数组，可以�
 $cachePath = '/cache_path';     // 编译文件缓存目录
 
 $compiler = new \Xiaoler\Blade\Compilers\BladeCompiler($cachePath);
+
+// 如过有需要，你可以添加自定义关键字
+$compiler->directive('datetime', function($timestamp) {
+    return preg_replace('/(\(\d+\))/', '<?php echo date("Y-m-d H:i:s", $1); ?>', $timestamp);
+});
+
 $engine = new \Xiaoler\Blade\Engines\CompilerEngine($compiler);
 $finder = new \Xiaoler\Blade\FileViewFinder($path);
 
