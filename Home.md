@@ -42,7 +42,6 @@ echo $factory->make('hello', ['a' => 1, 'b' => 2])->render();
 几乎所有 Blade 的特性都被保留了，但是一些专属于 Laravel 的特征被移除了：
 
 - `@inject` `@can` `@cannot` `@lang` 关键字被移除了
-- 不支持自定义命令
 - 不支持事件和中间件
 
 文档: [http://laravel.com/docs/5.1/blade](http://laravel.com/docs/5.1/blade)
