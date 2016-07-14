@@ -10,7 +10,7 @@
 composer require xiaoler/blade
 ```
 
-如果你没有使用 Laravel，可以将 `src` 目录复制到你的项目中，然后 `require` 所有的文件即可。
+如果你没有使用 Composer，可以将 `src` 目录复制到你的项目中，然后 `require` 所有的文件即可。
 
 ### 使用
 
