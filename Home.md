@@ -16,26 +16,41 @@ composer require xiaoler/blade
 
 ```php
 <?php
-$path = ['/view_path'];         // 视图文件目录，这是数组，可以有多个目录
-$cachePath = '/cache_path';     // 编译文件缓存目录
 
-$compiler = new \Xiaoler\Blade\Compilers\BladeCompiler($cachePath);
+require '../src/Autoloader.php';
 
-// 如过有需要，你可以添加自定义关键字
+Xiaoler\Blade\Autoloader::register();
+
+use Xiaoler\Blade\FileViewFinder;
+use Xiaoler\Blade\Factory;
+use Xiaoler\Blade\Compilers\BladeCompiler;
+use Xiaoler\Blade\Engines\CompilerEngine;
+use Xiaoler\Blade\Filesystem;
+use Xiaoler\Blade\Engines\EngineResolver;
+
+$path = ['/view_path'];         // your view file path, it's an array
+$cachePath = '/cache_path';     // compiled file path
+
+$file = new Filesystem;
+$compiler = new BladeCompiler($file, $cachePath);
+
+// you can add a custom directive if you want
 $compiler->directive('datetime', function($timestamp) {
     return preg_replace('/(\(\d+\))/', '<?php echo date("Y-m-d H:i:s", $1); ?>', $timestamp);
 });
 
-$engine = new \Xiaoler\Blade\Engines\CompilerEngine($compiler);
-$finder = new \Xiaoler\Blade\FileViewFinder($path);
+$resolver = new EngineResolver;
+$resolver->register('blade', function () use ($compiler) {
+    return new CompilerEngine($compiler);
+});
 
-// 如果需要添加自定义的文件扩展，使用以下方法
-$finder->addExtension('tpl');
+// get an instance of factory
+$factory = new Factory($resolver, new FileViewFinder($file, $path));
 
-// 实例化 Factory
-$factory = new \Xiaoler\Blade\Factory($engine, $finder);
+// if your view file extension is not php or blade.php, use this to add it
+$factory->addExtension('tpl', 'blade');
 
-// 渲染视图并输出
+// render the template file and echo it
 echo $factory->make('hello', ['a' => 1, 'b' => 2])->render();
 ```
 
